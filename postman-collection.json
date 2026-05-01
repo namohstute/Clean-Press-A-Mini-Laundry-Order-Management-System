@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "Laundry Order Management System",
+    "description": "API collection for the Mini Laundry Order Management System",
+    "_postman_id": "laundry-system-v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000", "type": "string" },
+    { "key": "order_id", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/orders",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Ravi Sharma\",\n  \"phone\": \"9876543210\",\n  \"garments\": [\n    { \"type\": \"shirt\", \"quantity\": 3 },\n    { \"type\": \"pants\", \"quantity\": 2 },\n    { \"type\": \"saree\", \"quantity\": 1 }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Orders",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/orders"
+      }
+    },
+    {
+      "name": "Filter by Status",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/orders?status=RECEIVED",
+          "query": [{ "key": "status", "value": "RECEIVED" }]
+        }
+      }
+    },
+    {
+      "name": "Filter by Name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/orders?name=Ravi",
+          "query": [{ "key": "name", "value": "Ravi" }]
+        }
+      }
+    },
+    {
+      "name": "Filter by Garment",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/orders?garment=saree",
+          "query": [{ "key": "garment", "value": "saree" }]
+        }
+      }
+    },
+    {
+      "name": "Get Single Order",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/orders/{{order_id}}"
+      }
+    },
+    {
+      "name": "Update Order Status",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/orders/{{order_id}}/status",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"PROCESSING\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/dashboard"
+      }
+    },
+    {
+      "name": "Get Prices",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/prices"
+      }
+    }
+  ]
+}
